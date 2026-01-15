@@ -1,4 +1,5 @@
 "use client";
+import { signIn } from "@/actions/auth";
 import { LoginForm } from "@/components/LoginForm";
 import { Button } from "@/components/ui/button";
 import {
@@ -7,19 +8,32 @@ import {
   CardTitle,
   CardDescription,
   CardContent,
+  CardAction,
 } from "@/components/ui/card";
+import { LoginFormSchema, LoginI } from "@/types";
+import { zodResolver } from "@hookform/resolvers/zod";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { SubmitHandler, useForm } from "react-hook-form";
-import { LoginI } from "../types";
+import { toast } from "react-toastify";
 
 export default function Login() {
+  const router = useRouter();
   const {
     register,
     handleSubmit,
     formState: { errors, isLoading },
-  } = useForm<LoginI>();
+  } = useForm<LoginI>({
+    resolver: zodResolver(LoginFormSchema),
+  });
 
-  const handleForm: SubmitHandler<LoginI> = (data) => {
-    console.log(data);
+  const handleForm: SubmitHandler<LoginI> = async (data) => {
+    const { ok, message } = await signIn(data);
+    if (!ok) {
+      toast.error(message);
+      return;
+    }
+    router.push("/dashboard");
   };
 
   return (
@@ -30,8 +44,12 @@ export default function Login() {
           <CardDescription>
             Enter your email below to login to your account
           </CardDescription>
+          <CardAction>
+            <Button variant="link">
+              <Link href="/signup">Sign Up</Link>
+            </Button>
+          </CardAction>
         </CardHeader>
-
         <CardContent>
           <form onSubmit={handleSubmit(handleForm)} noValidate>
             <LoginForm register={register} errors={errors} />

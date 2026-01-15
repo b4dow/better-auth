@@ -6,8 +6,6 @@ interface Props {
 
 export function ErrorMessage({ children }: Props) {
   return (
-    <p className="text-sm bg-red-400 text-white w-full py-2 my-3 text-center rounded-lg">
-      {children}
-    </p>
+    <p className="text-sm  text-red-400  w-full text-center">{children}</p>
   );
 }

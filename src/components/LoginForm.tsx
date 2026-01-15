@@ -1,7 +1,7 @@
 import { Label } from "./ui/label";
 import { Input } from "./ui/input";
 import { FieldErrors, UseFormRegister } from "react-hook-form";
-import { LoginI } from "@/app/types";
+import { LoginI } from "@/types";
 import { ErrorMessage } from "./ErrorMessage";
 
 interface LoginFormProps {
@@ -21,7 +21,6 @@ export function LoginForm({ register, errors }: LoginFormProps) {
           type="email"
           placeholder="m@example.com"
           required
-          formNoValidate
         />
         {errors.email && <ErrorMessage>{errors.email.message}</ErrorMessage>}
       </div>

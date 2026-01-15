@@ -1,7 +1,12 @@
 import { Button } from "@/components/ui/button";
+import { auth } from "@/lib/auth";
+import { headers } from "next/headers";
 import Link from "next/link";
 
-export default function Home() {
+export default async function Home() {
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
   return (
     <div className="flex min-h-screen items-center justify-center bg-background">
       <div className="w-full max-w-md space-y-6 p-6">
@@ -11,16 +16,23 @@ export default function Home() {
             Learn how to implement forgot password functionality
           </p>
         </div>
+
         <div className="flex flex-col gap-3">
-          <Button asChild>
-            <Link href="/login">Login</Link>
-          </Button>
-          <Button asChild variant="outline">
-            <Link href="/signup">Sign Up</Link>
-          </Button>
-          <Button asChild variant="secondary">
-            <Link href="/dashboard">Dashboard (Protected)</Link>
-          </Button>
+          {!session && (
+            <>
+              <Button asChild>
+                <Link href="/signin">Sign In</Link>
+              </Button>
+              <Button asChild variant="outline">
+                <Link href="/signup">Sign Up</Link>
+              </Button>
+            </>
+          )}
+          {session && (
+            <Button asChild variant="secondary">
+              <Link href="/dashboard">Dashboard (Protected)</Link>
+            </Button>
+          )}
         </div>
       </div>
     </div>
